@@ -1,0 +1,38 @@
+Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+Window = Rayfield:CreateWindow({
+    Name = "⚡ Spawn Galaxy Block",
+    LoadingTitle = "กำลังโหลด...",
+    LoadingSubtitle = "By Delta X",
+    ConfigurationSaving = {
+        Enabled = false
+    },
+    Discord = {
+        Enabled = false
+    }
+})
+
+Tab = Window:CreateTab("🏠 หน้าหลัก", 4483362458)
+
+RunService = game:GetService("RunService")
+ReplicatedStorage = game:GetService("ReplicatedStorage")
+Event = ReplicatedStorage:WaitForChild("SpawnGalaxyBlock")
+
+isRunning = false
+
+Tab:CreateToggle({
+    Name = "📦 เปิด/ปิด วิ่งยิง Event",
+    CurrentValue = false,
+    Flag = "AutoSpawnToggle",
+    Callback = function(Value)
+        isRunning = Value
+    end,
+})
+
+RunService.RenderStepped:Connect(function()
+    if isRunning then
+        pcall(function()
+            Event:FireServer()
+        end)
+    end
+end)
